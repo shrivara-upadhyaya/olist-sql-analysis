@@ -67,7 +67,7 @@ WHERE o.order_status = 'delivered'
 AND o.order_delivered_customer_date IS NOT NULL
 GROUP BY c.customer_state
 ORDER BY avg_delivery_days DESC;
---Finding: Far north state had slowest deliveries. Roraima (RR) averaged 29.4 days, but had only 41 orders. SP was fastest at 8.8 days, and had most orders by far.
+--Finding: Far north state had slowest deliveries. Roraima (RR) averaged 29.4 days, but had only 41 orders. Sao Paulo (SP) was fastest at 8.8 days, and had most orders by far.
 
 -- Q8a:  Do customer  payments match the order value?
 
@@ -119,7 +119,7 @@ FROM billed AS b
 JOIN paid AS p ON b.order_id = p.order_id
 WHERE ABS(p.total_paid - b.order_value) > 1
 ORDER BY difference DESC;
--- Finding: Most mismatches were overpayment. Only 17 orders were underpaid.
+-- Finding: 249 orders didnt match. Most mismatches were overpaid,232 of them. Only 17 orders were underpaid.
 
 -- Q8b:Do overpaid orders use more instalments?
 WITH paid AS (
@@ -138,4 +138,4 @@ ROUND(AVG(p.installments), 1) AS avg_installments
 FROM billed AS b
 Join paid AS p ON b.order_id = p.order_id
 GROUP by grp;
---Finding: Mismatched orders averaged 6.3 instalements, aganist 2.9 for matches ones. The overpayments are likely instalment interest.
+--Finding: Mismatched orders averaged 6.3 instalements, aganist 2.9 for matched orders. The overpayments are likely instalment interest. 
